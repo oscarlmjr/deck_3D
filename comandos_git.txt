@@ -1,0 +1,178 @@
+git status
+git add .
+git commit -m '
+eval $(ssh-agent)
+ssh-add ~/.ssh/oscarlmjr_note
+git push origin main
+cd ..
+
+Get-ExecutionPolicy
+Set-ExecutionPolicy AllSigned -Force
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+ssh-keygen
+/c/Users/oscar/.ssh/oscarlmjr_note
+ssh-keygen -R 34.55.42.224 
+34.41.57.203
+git init
+git config --global user.name "oscarlmjr"
+git config --global user.email "oscarlmjr@gmailcom"
+* git config --global init.defaultBranch main *
+
+git remote add origin git@github.com:oscarlmjr/Section_11__.git
+git remote set-url origin git@github.com:oscarlmjr/Section_11__.git
+git remote -v
+eval $(ssh-agent)
+ssh-add ~/.ssh/oscarlmjr_note
+
+git pull origin main
+
+git status > git add .> git  commit -m 'Initial commit'
+git push --set-upstream origin main
+git push --set-upstream --force origin develop
+
+git clone git@github.com:oscarlmjr/Section_11__.git
+
+git push --set-upstream --force origin main == git push -u origin main
+
+python -m venv .venv
+.venv/Scripts/activate
+
+##########################################
+
+git update-ref -d HEAD
+
+git fetch
+git reset --hard origin/main
+
+git ls-files
+git status --ignored
+git ls-files | xargs -n 1 dirname | sort -u
+
+##########################################
+
+git rebase -i HEAD~2
+>> i (para editar)
+>> (apagar pick e digitar drop no commit que será deletado)
+>> Esc + :
+>> wq
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!git rebase --abort!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+####git rebase --skip (?)
+git rebase --continue (avança em um processo de reorganização de vários commits após você resolver um problema)
+git push --force origin main
+####git push origin main --force-with-lease (não altera o repositório remoto)
+
+####git commit --amend (antes do git rebase --continue (?), altera e substitui o seu último commit)
+>> "Atualiza commit"
+>> Esc + :
+>> wq
+
+##########################################
+
+**************criar submodule local
+cd ./projeto1
+git init
+cd ..
+git submodule add ./projeto1
+git submodule status
+git submodule set-url projeto1 git@github.com:oscarlmjr/curso-django-projeto1.git
+git submodule sync --recursive
+*****se necessário >> cd ./projeto1
+git remote add origin git@github.com:oscarlmjr/curso-django-projeto1.git
+git remote set-url origin git@github.com:oscarlmjr/curso-django-projeto1.git
+git add .gitmodules
+git commit -m "Atualiza URL do submódulo"
+
+
+**************clone
+git clone --recurse-submodules https://github.com
+**************criar submodule local
+git submodule add ./projeto1
+git submodule init
+git submodule update --remote
+
+git config --file=.gitmodules submodule../projeto1.url https://github.com
+git submodule sync --recursive
+git add ./projeto1 .gitmodules
+git commit -m "Atualiza URL remota do submódulo"
+
+git submodule add https://github.com
+git add .
+git commit -m "Adiciona submódulo"
+git push origin main
+
+
+**************criar submodule local
+git submodule add  ./projeto1
+git submodule init
+git submodule update
+**************clone
+git submodule add  https://github.com
+git submodule status
+git submodule update --init --recursive
+
+
+**************renomear
+git mv caminho/para/nome-antigo caminho/para/nome-novo
+**************atualizar configurações internas do git
+git config -f .gitmodules submodule.nome-antigo.path caminho/para/nome-novo
+git config -f .gitmodules --rename-section submodule.nome-antigo submodule.nome-novo
+git config --rename-section submodule.nome-antigo submodule.nome-novo
+git  submodule sync
+git config --file=.gitmodules submodule.<caminho-do-submodulo>.url <nova-url-remota>
+git submodule sync
+git submodule update --init --recursive --remote
+git add .gitmodules
+git commit -m "Renomeia o submódulo de nome-antigo para nome-novo"
+
+
+**************adiciona o nome do submodulo e do path iguais: nome da pasta local
+**************adiciona o nome da url: repositorio remoto 
+git submodule add  Section_8_aula403
+git submodule status
+git submodule sync --recursive
+git submodule update --init --recursive --remote
+
+git add .gitmodules
+git commit -m "Atualiza a URL do submódulo"
+git push origin main
+
+
+cd submodulo/
+git add .
+git commit -m "Sua mensagem de commit"
+git push origin main
+cd  ..
+git add Section_8_aula403
+git commit -m "Atualiza o submódulo para o commit mais recente"
+git push origin main
+
+
+
+**************paths
+git submodule foreach -q git config remote.origin.url
+git config --file .gitmodules --get submodule.Section_8_aula403.url
+git submodule
+cat .gitmodules
+git config --file .gitmodules --list
+git config --get-regexp submodule\..*\.url
+git config --file .gitmodules --get-regexp path
+git config --file .gitmodules --get-regexp '\.url$'
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+git submodule deinit -f ./projeto1
+git rm -r --cached ./projeto1
+git rm -f ./projeto1
+rm -rf .git/modules/./projeto1
+git config -f .gitmodules --remove-section submodule.projeto1
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!git rm .gitmodules!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+git add .gitmodules
+git commit -m "Removendo submódulo e sua URL"
+git push origin main
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

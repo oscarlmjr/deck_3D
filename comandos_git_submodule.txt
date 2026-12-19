@@ -1,0 +1,43 @@
+https://gist.github.com/oscarlmjr/318bc7934abf34f08758ff901d1ab73d
+**************criar repositório remoto
+**************repositórios locais sem alterações
+**************criar submodule local
+cd ./projeto1
+git init
+git remote add origin git@github.com:oscarlmjr/JS_Section_15_api_rest.git
+git remote set-url origin git@github.com:oscarlmjr/JS_Section_15_api_rest.git
+git status > git add . > git commit -m 'Adicionando arquivos e submodule'
+git push --set-upstream origin main >> origin main >> --force
+git pull origin main >> --allow-unrelated-histories
+cd ..
+**repositórios com alterações > remover submodule do index
+git submodule add git@github.com:oscarlmjr/JS_TS_Section_34_landing_page_cursojs.git   Section_34__landing_page_cursojs
+git submodule status
+git submodule set-url Section_34__landing_page_cursojs     git@github.com:oscarlmjr/JS_TS_Section_34_landing_page_cursojs.git
+git submodule sync --recursive
+git status > git add .gitmodules > git commit -m 'Adicionando arquivos e submodule'
+git push --set-upstream origin main
+
+
+**************remover submodule do index
+git submodule deinit Section_34__landing_page_cursojs
+git rm --cached Section_34__landing_page_cursojs
+rm -rf .git/modules/Section_34__landing_page_cursojs
+**git config --remove-section submodule.Section_34__landing_page_cursojs
+**************remover a seção/entrada do submodule do arquivo .gitmodules
+git config -f .gitmodules --remove-section submodule.Section_34__landing_page_cursojs
+!!!rm -rf .gitmodules (na raiz)!!!
+
+
+**************clonar
+git submodule init
+git submodule update
+git clone --recursive-submodules git@github.com:oscarlmjr/JS_Section_15_api_rest.git
+
+
+**************alterar endereço remoto
+git submodule set-url Section_18_TypeScript git@github.com:oscarlmjr/JS_TS_Section_18_TypeScript.git
+git submodule sync --recursive
+git submodule update --init --recursive --remote
+git add .gitmodules
+git commit -m "Atualiza URL remota do submodule"
